@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://onetableenglishtalk.github.io/sitemap.xml
+Sitemap: https://onetableenglish.com/sitemap.xml
