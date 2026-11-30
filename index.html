@@ -375,10 +375,6 @@
   }
   @media (min-width: 760px) { .photo { max-width: 820px; margin-left: auto; margin-right: auto; } }
 
-  .outside { display: grid; gap: 22px; margin-top: 30px; }
-  .outside .photo { margin: 0; max-width: none; }
-  .outside .photo img { aspect-ratio: 4 / 3; }
-  @media (min-width: 760px) { .outside { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- Session steps ---------- */
   .steps { display: grid; gap: 12px; margin-top: 30px; list-style: none; padding: 0; counter-reset: s; }
@@ -969,27 +965,6 @@ bring in   들여오다</span>
     </div>
   </section>
 
-  <!-- 5a. OUTSIDE THE TABLE (real photos: outside event + extracurricular picnic) -->
-  <section>
-    <div class="wrap">
-      <div class="center reveal">
-        <span class="eyebrow" data-en="Beyond the sessions">세션 밖 활동</span>
-        <h2 data-en="Away from&lt;br&gt;the table, too">테이블 밖에서도<br>함께해요</h2>
-        <p class="lede" data-en="Besides regular sessions, we attend outside events together and run extracurricular activities.">정규 세션 외에도 외부 행사에 함께 참석하거나 번외 활동을 진행해요.</p>
-        <p class="en">Outside events and extracurricular activities, beyond the regular sessions.</p>
-      </div>
-      <div class="outside">
-        <figure class="photo reveal">
-          <img src="dinner.jpg" alt="다 같이 간 외부 행사에서 식사 테이블에 둘러앉은 모습. 가운데 안경 쓴 사람이 Paul" data-en-alt="Group at a dinner table during an outside event; Paul is in the center wearing glasses" width="1200" height="938" loading="lazy">
-          <figcaption data-en="&lt;span class=&quot;badge&quot;&gt;Outside event&lt;/span&gt;An outside event we attended together"><span class="badge">외부 행사</span>함께 참석한 외부 행사</figcaption>
-        </figure>
-        <figure class="photo reveal">
-          <img src="picnic.jpg" alt="밤에 한강 잔디밭에서 랜턴을 켜고 둘러앉아 피크닉을 하는 모습" data-en-alt="Evening picnic on the grass by the Han River, lit by a lantern" width="1200" height="676" loading="lazy">
-          <figcaption data-en="&lt;span class=&quot;badge&quot;&gt;Extracurricular&lt;/span&gt;An evening picnic by the Han River"><span class="badge">번외 활동</span>번외 활동으로 진행한 한강 야간 피크닉</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <!-- 5b. HOW TO START (level check) -->
   <section class="soft">
