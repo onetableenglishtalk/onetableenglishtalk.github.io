@@ -200,6 +200,23 @@
     background: var(--kakao); color: var(--kakao-ink); text-decoration: none;
   }
 
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .lang {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+  }
+  .lang button {
+    border: 0; background: transparent; color: var(--muted); cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0;
+    padding: 5px 10px; border-radius: 999px; min-height: 30px;
+  }
+  .logo, .topbar .mini { white-space: nowrap; }
+  @media (max-width: 359px) { .topbar .mini { display: none; } } /* sticky bar still has the Kakao button */
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* In English mode the small English subtitles would repeat the main text */
+  html[lang="en"] .en { display: none; }
+
   /* ---------- Hero ---------- */
   .hero { padding: 40px 0 64px; overflow: hidden; }
   .hero-grid { display: grid; gap: 36px; align-items: center; }
@@ -643,7 +660,13 @@
 <header class="topbar">
   <div class="wrap">
     <a href="#" class="logo"><span class="logo-dot" aria-hidden="true"></span>One Table</a>
-    <a class="mini" href="https://pf.kakao.com/_HZxfvX/chat" data-kakao>카톡 문의</a>
+    <div class="top-right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="mini" href="https://pf.kakao.com/_HZxfvX/chat" data-kakao data-en="Message us">카톡 문의</a>
+    </div>
   </div>
 </header>
 
@@ -653,21 +676,21 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="pill"><span class="pulse" aria-hidden="true"></span>창립 멤버 선착순 10명 모집 중</div>
-        <h1>영어 공부는 했는데,<br>왜 대화는 <mark>그대로</mark>일까요?</h1>
-        <p class="lede">틀린 걸 고쳐 주는 사람이 없었으니까요. One Table은 원어민 코치와 다섯 명이 카페에 둘러앉아, 말하면서 바로바로 고쳐 가는 영어회화 모임이에요.</p>
+        <div class="pill" data-en="&lt;span class=&quot;pulse&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Now accepting 10 founding members"><span class="pulse" aria-hidden="true"></span>창립 멤버 선착순 10명 모집 중</div>
+        <h1 data-en="Years of English study.&lt;br&gt;Why hasn&amp;#39;t your &lt;mark&gt;speaking&lt;/mark&gt; changed?">영어 공부는 했는데,<br>왜 대화는 <mark>그대로</mark>일까요?</h1>
+        <p class="lede" data-en="Because no one was correcting your mistakes. One Table is an English conversation group where five people and a native-speaking coach sit around a café table, and mistakes get corrected as you talk.">틀린 걸 고쳐 주는 사람이 없었으니까요. One Table은 원어민 코치와 다섯 명이 카페에 둘러앉아, 말하면서 바로바로 고쳐 가는 영어회화 모임이에요.</p>
         <p class="en">You've studied for years. What's been missing is someone who actually corrects you.</p>
         <a id="hero-cta" class="btn-kakao" href="https://pf.kakao.com/_HZxfvX/chat" data-kakao>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.74l-.95 3.48c-.08.3.26.54.52.37l4.13-2.74c.54.06 1.08.1 1.64.1 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-          카카오톡으로 물어보기
+          <span data-en="Ask on KakaoTalk">카카오톡으로 물어보기</span>
         </a>
-        <p class="hero-cta-note"><b>10분 레벨 대화 무료</b> · 창립 멤버는 <b>첫 세션 무료</b></p>
+        <p class="hero-cta-note" data-en="&lt;b&gt;Free 10-minute level chat&lt;/b&gt; · &lt;b&gt;First session free&lt;/b&gt; for founding members"><b>10분 레벨 대화 무료</b> · 창립 멤버는 <b>첫 세션 무료</b></p>
         <ul class="chips">
-          <li>🙋 원어민 코치</li>
-          <li>👥 5명 정원</li>
-          <li>🎯 레벨별 테이블</li>
-          <li>⏱ 90분</li>
-          <li>📍 동부이촌동</li>
+          <li data-en="🙋 Native coach">🙋 원어민 코치</li>
+          <li data-en="👥 5 people max">👥 5명 정원</li>
+          <li data-en="🎯 Grouped by level">🎯 레벨별 테이블</li>
+          <li data-en="⏱ 90 min">⏱ 90분</li>
+          <li data-en="📍 Dongbu Ichon-dong">📍 동부이촌동</li>
         </ul>
       </div>
 
@@ -684,7 +707,7 @@
             <circle cx="320" cy="268" r="28" fill="var(--lav)"/><text x="320" y="275" fill="var(--lav-ink)">B</text>
             <circle cx="200" cy="338" r="28" fill="var(--mint)"/><text x="200" y="345" fill="var(--mint-ink)">C</text>
             <circle cx="80" cy="268" r="28" fill="var(--sun)"/><text x="80" y="275" fill="var(--sun-ink)">D</text>
-            <circle cx="80" cy="132" r="28" fill="var(--lav)"/><text x="80" y="139" fill="var(--lav-ink)">나</text>
+            <circle cx="80" cy="132" r="28" fill="var(--lav)"/><text x="80" y="139" fill="var(--lav-ink)" data-en="Me">나</text>
           </g>
           <!-- table -->
           <circle cx="200" cy="200" r="96" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
@@ -706,14 +729,14 @@
   <section class="soft">
     <div class="wrap narrow">
       <div class="center reveal">
-        <span class="eyebrow">혹시 이런 생각, 해 보셨나요?</span>
-        <h2>말은 통하는데,<br>맞게 말하고 있는지 모르겠어요</h2>
+        <span class="eyebrow" data-en="Does this sound familiar?">혹시 이런 생각, 해 보셨나요?</span>
+        <h2 data-en="People understand you,&lt;br&gt;but you&amp;#39;re not sure it&amp;#39;s right">말은 통하는데,<br>맞게 말하고 있는지 모르겠어요</h2>
       </div>
       <div class="worries">
-        <div class="worry reveal"><span class="ic">😶</span>회의에서 할 말은 다 하는데, 제대로 말한 건지 늘 찜찜해요</div>
-        <div class="worry reveal"><span class="ic">🔁</span>영어모임에 몇 년째 나가는데, 실력은 계속 제자리 같아요</div>
-        <div class="worry reveal"><span class="ic">🤐</span>틀려도 아무도 말을 안 해 줘요. 어차피 다 알아들으니까요</div>
-        <div class="worry reveal"><span class="ic">📚</span>문법은 아는데, 막상 입을 떼면 쓰던 표현만 계속 쓰게 돼요</div>
+        <div class="worry reveal" data-en="&lt;span class=&quot;ic&quot;&gt;😶&lt;/span&gt;You get your point across in meetings, but you&amp;#39;re never sure it came out right"><span class="ic">😶</span>회의에서 할 말은 다 하는데, 제대로 말한 건지 늘 찜찜해요</div>
+        <div class="worry reveal" data-en="&lt;span class=&quot;ic&quot;&gt;🔁&lt;/span&gt;You&amp;#39;ve gone to English meetups for years, and your level hasn&amp;#39;t moved"><span class="ic">🔁</span>영어모임에 몇 년째 나가는데, 실력은 계속 제자리 같아요</div>
+        <div class="worry reveal" data-en="&lt;span class=&quot;ic&quot;&gt;🤐&lt;/span&gt;When you make a mistake, no one says anything. They understood you anyway"><span class="ic">🤐</span>틀려도 아무도 말을 안 해 줘요. 어차피 다 알아들으니까요</div>
+        <div class="worry reveal" data-en="&lt;span class=&quot;ic&quot;&gt;📚&lt;/span&gt;You know the grammar, but when you speak you reach for the same few phrases"><span class="ic">📚</span>문법은 아는데, 막상 입을 떼면 쓰던 표현만 계속 쓰게 돼요</div>
       </div>
     </div>
   </section>
@@ -722,23 +745,23 @@
   <section class="band">
     <div class="wrap narrow">
       <div class="reveal">
-        <span class="eyebrow">왜 실력이 제자리일까요</span>
-        <div class="big-quote">말은 술술 나오는데,<br><span class="strike">계속 틀린 채로.</span></div>
+        <span class="eyebrow" data-en="Why you stop improving">왜 실력이 제자리일까요</span>
+        <div class="big-quote" data-en="Comfortably, fluently,&lt;br&gt;&lt;span class=&quot;strike&quot;&gt;incorrectly.&lt;/span&gt;">말은 술술 나오는데,<br><span class="strike">계속 틀린 채로.</span></div>
         <p class="en">Comfortably, fluently, incorrectly.</p>
       </div>
       <div class="band-cols">
         <div class="band-card reveal">
-          <h3>고쳐 주는 사람이 없어요</h3>
-          <p>영어회화 모임은 보통 영어 잘하는 멤버가 진행해요. 말해 볼 기회로는 좋은 자리예요. 하지만 서로 틀린 걸 지적하기는 쉽지 않죠.</p>
+          <h3 data-en="No one corrects you">고쳐 주는 사람이 없어요</h3>
+          <p data-en="Most conversation groups are run by a member whose English is good. They&amp;#39;re a good place to practice speaking. But people rarely point out each other&amp;#39;s mistakes.">영어회화 모임은 보통 영어 잘하는 멤버가 진행해요. 말해 볼 기회로는 좋은 자리예요. 하지만 서로 틀린 걸 지적하기는 쉽지 않죠.</p>
         </div>
         <div class="band-card reveal">
-          <h3>알아들으니까, 그냥 넘어가요</h3>
-          <p>어느 정도 말이 되기 시작하면, 틀려도 다들 알아들어요. 그러니 아무도 고쳐 주지 않고, 같은 실수를 몇 년씩 반복하게 돼요. 틀린 줄도 모르고요.</p>
+          <h3 data-en="They understand you, so they let it go">알아들으니까, 그냥 넘어가요</h3>
+          <p data-en="Once you reach a certain level, people understand you even when you&amp;#39;re wrong. So no one corrects you, and the same mistakes repeat for years without you knowing.">어느 정도 말이 되기 시작하면, 틀려도 다들 알아들어요. 그러니 아무도 고쳐 주지 않고, 같은 실수를 몇 년씩 반복하게 돼요. 틀린 줄도 모르고요.</p>
         </div>
       </div>
       <div class="not-your-fault reveal">
-        <strong>여러분 탓이 아니에요.</strong>
-        <p>우리는 시험 보고 문법 맞히는 영어를 배웠지, 말하는 영어는 제대로 배워 본 적이 없잖아요. 문제는 사람이 아니라 배운 방식이에요.</p>
+        <strong data-en="It isn&amp;#39;t your fault.">여러분 탓이 아니에요.</strong>
+        <p data-en="Most of us learned English to pass tests and get grammar questions right, not to speak. The problem isn&amp;#39;t you. It&amp;#39;s how you were taught.">우리는 시험 보고 문법 맞히는 영어를 배웠지, 말하는 영어는 제대로 배워 본 적이 없잖아요. 문제는 사람이 아니라 배운 방식이에요.</p>
       </div>
       <p class="en reveal" style="margin-top:16px">It isn't you. You were taught to pass tests, not to talk.</p>
     </div>
@@ -748,16 +771,16 @@
   <section>
     <div class="wrap">
       <div class="center reveal">
-        <span class="eyebrow">One Table은 뭐가 다를까요</span>
-        <h2>마음껏 말하고,<br><span class="accent">바로 고쳐 드려요</span></h2>
-        <p class="lede">말할 기회는 많아도, 틀린 걸 고쳐 주는 곳은 드물어요. 고쳐 주는 사람이 없으면 같은 실수만 계속 연습하게 되고요. One Table에서는 마음껏 말하고, 틀린 건 그 자리에서 바로 고쳐 드려요.</p>
+        <span class="eyebrow" data-en="What makes One Table different">One Table은 뭐가 다를까요</span>
+        <h2 data-en="Speak freely,&lt;br&gt;&lt;span class=&quot;accent&quot;&gt;get corrected right away&lt;/span&gt;">마음껏 말하고,<br><span class="accent">바로 고쳐 드려요</span></h2>
+        <p class="lede" data-en="Plenty of places give you a chance to speak. Few correct your mistakes, and without that you end up practicing the same errors. At One Table you speak as much as you want, and mistakes are corrected on the spot.">말할 기회는 많아도, 틀린 걸 고쳐 주는 곳은 드물어요. 고쳐 주는 사람이 없으면 같은 실수만 계속 연습하게 되고요. One Table에서는 마음껏 말하고, 틀린 건 그 자리에서 바로 고쳐 드려요.</p>
         <p class="en">Other places let you speak. Here you speak, and you get corrected.</p>
       </div>
 
-      <div class="equation reveal" aria-label="말할 기회 더하기 바로 교정은 One Table">
-        <div class="eq-item"><span class="eq-ic">💬</span>마음껏<br>말하기</div>
+      <div class="equation reveal" aria-label="말할 기회 더하기 바로 교정은 One Table" data-en-aria-label="Speaking freely plus instant correction equals One Table">
+        <div class="eq-item" data-en="&lt;span class=&quot;eq-ic&quot;&gt;💬&lt;/span&gt;Speak&lt;br&gt;freely"><span class="eq-ic">💬</span>마음껏<br>말하기</div>
         <div class="eq-op">+</div>
-        <div class="eq-item"><span class="eq-ic">✏️</span>그 자리에서<br>교정</div>
+        <div class="eq-item" data-en="&lt;span class=&quot;eq-ic&quot;&gt;✏️&lt;/span&gt;Corrected&lt;br&gt;on the spot"><span class="eq-ic">✏️</span>그 자리에서<br>교정</div>
         <div class="eq-op">=</div>
         <div class="eq-item eq-result"><span class="eq-ic">🎯</span>One<br>Table</div>
       </div>
@@ -765,15 +788,15 @@
       <div class="compare reveal">
         <table>
           <thead>
-            <tr><th></th><th>보통 영어회화 모임</th><th class="us">One Table</th></tr>
+            <tr><th></th><th data-en="Typical conversation group">보통 영어회화 모임</th><th class="us">One Table</th></tr>
           </thead>
           <tbody>
-            <tr><td>말하기</td><td class="them">할 수 있어요</td><td class="us">마음껏 해요</td></tr>
-            <tr><td>진행</td><td class="them">영어 잘하는 멤버</td><td class="us">원어민 코치</td></tr>
-            <tr><td>인원</td><td class="them">그때그때 달라요</td><td class="us">5명 고정</td></tr>
-            <tr><td>레벨</td><td class="them">섞여 있어요</td><td class="us">비슷한 레벨끼리</td></tr>
-            <tr><td>교정</td><td class="them">거의 없어요</td><td class="us">매 세션</td></tr>
-            <tr><td>기록</td><td class="them">남는 게 없어요</td><td class="us">카톡 개인 노트</td></tr>
+            <tr><td data-en="Speaking">말하기</td><td class="them" data-en="You can">할 수 있어요</td><td class="us" data-en="As much as you want">마음껏 해요</td></tr>
+            <tr><td data-en="Led by">진행</td><td class="them" data-en="A fluent member">영어 잘하는 멤버</td><td class="us" data-en="A native coach">원어민 코치</td></tr>
+            <tr><td data-en="Group size">인원</td><td class="them" data-en="Varies">그때그때 달라요</td><td class="us" data-en="Fixed at 5">5명 고정</td></tr>
+            <tr><td data-en="Level">레벨</td><td class="them" data-en="Mixed">섞여 있어요</td><td class="us" data-en="Matched by level">비슷한 레벨끼리</td></tr>
+            <tr><td data-en="Corrections">교정</td><td class="them" data-en="Rare">거의 없어요</td><td class="us" data-en="Every session">매 세션</td></tr>
+            <tr><td data-en="Takeaways">기록</td><td class="them" data-en="Nothing written down">남는 게 없어요</td><td class="us" data-en="Personal KakaoTalk note">카톡 개인 노트</td></tr>
           </tbody>
         </table>
       </div>
@@ -782,31 +805,31 @@
         <div class="point reveal">
           <div class="num">POINT 01</div>
           <div class="emoji">🇺🇸</div>
-          <h3>원어민 코치가 같이 앉아요</h3>
-          <p>LA에서 자란 원어민이 직접 진행해요. 문법은 맞는데 어딘가 어색한 문장, 뜻은 통해도 원어민은 잘 안 쓰는 표현을 바로 짚어 드려요.</p>
+          <h3 data-en="A native coach at the table">원어민 코치가 같이 앉아요</h3>
+          <p data-en="Sessions are led by a native speaker who grew up in LA. Sentences that are grammatically correct but sound off, and phrases that make sense but that native speakers rarely use, get pointed out right away.">LA에서 자란 원어민이 직접 진행해요. 문법은 맞는데 어딘가 어색한 문장, 뜻은 통해도 원어민은 잘 안 쓰는 표현을 바로 짚어 드려요.</p>
           <p class="en">A native speaker hears what fluent speakers let slide.</p>
         </div>
         <div class="point reveal">
           <div class="num">POINT 02</div>
           <div class="emoji">☕</div>
-          <h3>딱 다섯 명이에요</h3>
-          <p>한 테이블에 다섯 명뿐이라, 듣기만 하다 가는 사람이 없어요. 매번 같은 멤버라서 틀려도 부담이 없어요.</p>
+          <h3 data-en="Just five people">딱 다섯 명이에요</h3>
+          <p data-en="With only five at the table, no one just sits and listens. It&amp;#39;s the same group each time, so making mistakes feels low-pressure.">한 테이블에 다섯 명뿐이라, 듣기만 하다 가는 사람이 없어요. 매번 같은 멤버라서 틀려도 부담이 없어요.</p>
           <p class="en">Small enough that everyone talks, every time.</p>
         </div>
         <div class="point reveal">
           <div class="num">POINT 03</div>
           <div class="emoji">📝</div>
-          <h3>나만을 위한 노트가 와요</h3>
-          <p>세션이 끝나면 카톡으로 개인 노트를 보내 드려요. 내가 틀린 문장 하나, 그리고 하고 싶었는데 영어로 안 나왔던 말 하나를 정리해 드려요.</p>
+          <h3 data-en="A note written for you">나만을 위한 노트가 와요</h3>
+          <p data-en="After each session you get a personal note on KakaoTalk: one sentence you got wrong, and one thing you wanted to say but couldn&amp;#39;t find the English for.">세션이 끝나면 카톡으로 개인 노트를 보내 드려요. 내가 틀린 문장 하나, 그리고 하고 싶었는데 영어로 안 나왔던 말 하나를 정리해 드려요.</p>
           <p class="en">Your mistakes, written down, so they stop repeating.</p>
         </div>
       </div>
 
       <div class="takeaway reveal">
-        <div class="t">매 세션마다 모두가 챙겨 가는 두 가지</div>
+        <div class="t" data-en="Two things everyone takes home from every session">매 세션마다 모두가 챙겨 가는 두 가지</div>
         <ol>
-          <li><span><b>phrasal verb 한 묶음</b> — 배우고 끝이 아니라, 대화하면서 직접 입으로 써 봐요</span></li>
-          <li><span><b>카톡 개인 노트</b> — 내가 틀린 문장 하나(예문 포함), 그리고 하고 싶었던 말 하나</span></li>
+          <li><span data-en="&lt;b&gt;A set of phrasal verbs&lt;/b&gt; — not just learned, but used out loud in conversation"><b>phrasal verb 한 묶음</b> — 배우고 끝이 아니라, 대화하면서 직접 입으로 써 봐요</span></li>
+          <li><span data-en="&lt;b&gt;A personal KakaoTalk note&lt;/b&gt; — one sentence you got wrong (with an example), and one thing you wanted to say"><b>카톡 개인 노트</b> — 내가 틀린 문장 하나(예문 포함), 그리고 하고 싶었던 말 하나</span></li>
         </ol>
       </div>
     </div>
@@ -817,10 +840,10 @@
     <div class="wrap narrow center">
       <div class="reveal">
         <div class="conf-emoji" aria-hidden="true">💪</div>
-        <span class="eyebrow">제가 제일 중요하게 생각하는 것</span>
-        <h2>결국 목표는<br><span class="accent">자신감</span>이에요</h2>
-        <p class="lede">처음엔 고쳐 받는 게 좀 민망할 수 있어요. 하지만 틀린 걸 지적하려는 게 아니에요. 내가 맞게 말하고 있다는 확신이 생기면, 영어로 말할 때 훨씬 덜 망설이게 돼요.</p>
-        <div class="conf-quote">"제 일에서 가장 중요한 건,<br>여러분이 영어로 말할 때<br>자신감을 갖게 돕는 거예요."</div>
+        <span class="eyebrow" data-en="What matters most to me">제가 제일 중요하게 생각하는 것</span>
+        <h2 data-en="In the end, the goal is&lt;br&gt;&lt;span class=&quot;accent&quot;&gt;confidence&lt;/span&gt;">결국 목표는<br><span class="accent">자신감</span>이에요</h2>
+        <p class="lede" data-en="Being corrected can feel a little awkward at first. But the point isn&amp;#39;t to catch your mistakes. Once you know you&amp;#39;re saying things correctly, you hesitate far less when you speak English.">처음엔 고쳐 받는 게 좀 민망할 수 있어요. 하지만 틀린 걸 지적하려는 게 아니에요. 내가 맞게 말하고 있다는 확신이 생기면, 영어로 말할 때 훨씬 덜 망설이게 돼요.</p>
+        <div class="conf-quote" data-en="&quot;The biggest part of my job&lt;br&gt;is helping you feel confident&lt;br&gt;when you speak English.&quot;">"제 일에서 가장 중요한 건,<br>여러분이 영어로 말할 때<br>자신감을 갖게 돕는 거예요."</div>
         <p class="en">The biggest part of my job is helping you feel confident in your English.</p>
       </div>
     </div>
@@ -830,20 +853,20 @@
   <section class="soft">
     <div class="wrap">
       <div class="center reveal">
-        <span class="eyebrow">한 세션은 이렇게 진행돼요</span>
-        <h2>90분, 교재 없이<br>대화로만</h2>
+        <span class="eyebrow" data-en="How a session works">한 세션은 이렇게 진행돼요</span>
+        <h2 data-en="90 minutes, no textbook,&lt;br&gt;just conversation">90분, 교재 없이<br>대화로만</h2>
         <p class="en">No textbook. No homework. Just a real conversation, with someone listening closely.</p>
       </div>
       <figure class="photo reveal">
-        <img src="session.jpg" alt="카페의 긴 테이블에 둘러앉아 영어로 대화하는 실제 세션 모습" width="1200" height="766" loading="lazy">
-        <figcaption><span class="badge">실제 세션</span>카페에서 진행한 세션 · 참여자 얼굴은 블러 처리했어요</figcaption>
+        <img src="session.jpg" alt="카페의 긴 테이블에 둘러앉아 영어로 대화하는 실제 세션 모습" data-en-alt="A real session: people talking in English around a long café table" width="1200" height="766" loading="lazy">
+        <figcaption data-en="&lt;span class=&quot;badge&quot;&gt;Real session&lt;/span&gt;A session at a café · participants&amp;#39; faces are blurred"><span class="badge">실제 세션</span>카페에서 진행한 세션 · 참여자 얼굴은 블러 처리했어요</figcaption>
       </figure>
       <ol class="steps">
-        <li class="step reveal"><div class="time">0–10<small>분</small></div><div><strong>근황 토크</strong><p>한 주 동안 있었던 일을 가볍게 나누며 입을 풀어요.</p></div></li>
-        <li class="step reveal"><div class="time">10–25<small>분</small></div><div><strong>오늘의 표현</strong><p>bring up, bring back, bring in처럼 같은 동사로 만든 phrasal verb를 묶어서 배워요.</p></div></li>
-        <li class="step reveal"><div class="time">25–75<small>분</small></div><div><strong>대화</strong><p>주제를 하나 정해 이야기하면서 배운 표현을 직접 써 봐요. 코치는 옆에서 듣고, 메모하고, 고쳐 드려요.</p></div></li>
-        <li class="step reveal"><div class="time">75–90<small>분</small></div><div><strong>함께 정리</strong><p>오늘 자주 나온 실수를 같이 짚어 봐요.</p></div></li>
-        <li class="step last reveal"><div class="time">그날<small>밤</small></div><div><strong>노트 도착 📩</strong><p>카톡으로 개인 노트를 보내 드려요.</p></div></li>
+        <li class="step reveal"><div class="time" data-en="0–10&lt;small&gt;min&lt;/small&gt;">0–10<small>분</small></div><div><strong data-en="Catch-up">근황 토크</strong><p data-en="Warm up by chatting about your week.">한 주 동안 있었던 일을 가볍게 나누며 입을 풀어요.</p></div></li>
+        <li class="step reveal"><div class="time" data-en="10–25&lt;small&gt;min&lt;/small&gt;">10–25<small>분</small></div><div><strong data-en="Today&amp;#39;s expressions">오늘의 표현</strong><p data-en="Learn a set of phrasal verbs built on one verb, like bring up, bring back and bring in.">bring up, bring back, bring in처럼 같은 동사로 만든 phrasal verb를 묶어서 배워요.</p></div></li>
+        <li class="step reveal"><div class="time" data-en="25–75&lt;small&gt;min&lt;/small&gt;">25–75<small>분</small></div><div><strong data-en="Conversation">대화</strong><p data-en="Pick a topic and talk, using the new expressions. The coach listens, takes notes and corrects.">주제를 하나 정해 이야기하면서 배운 표현을 직접 써 봐요. 코치는 옆에서 듣고, 메모하고, 고쳐 드려요.</p></div></li>
+        <li class="step reveal"><div class="time" data-en="75–90&lt;small&gt;min&lt;/small&gt;">75–90<small>분</small></div><div><strong data-en="Wrap-up">함께 정리</strong><p data-en="Go over the mistakes that came up most today.">오늘 자주 나온 실수를 같이 짚어 봐요.</p></div></li>
+        <li class="step last reveal"><div class="time" data-en="That&lt;small&gt;night&lt;/small&gt;">그날<small>밤</small></div><div><strong data-en="Your note arrives 📩">노트 도착 📩</strong><p data-en="Your personal note arrives on KakaoTalk.">카톡으로 개인 노트를 보내 드려요.</p></div></li>
       </ol>
     </div>
   </section>
@@ -852,51 +875,53 @@
   <section>
     <div class="wrap note-grid">
       <div class="reveal">
-        <span class="eyebrow">실제 노트 예시</span>
-        <h2>세션이 끝나면<br>이런 카톡이 와요</h2>
-        <p class="lede">노트는 사람마다 달라요. 그날 내가 실제로 한 말을 가지고 써 드려요.</p>
+        <span class="eyebrow" data-en="A real note">실제 노트 예시</span>
+        <h2 data-en="After each session,&lt;br&gt;you get a message like this">세션이 끝나면<br>이런 카톡이 와요</h2>
+        <p class="lede" data-en="Every note is different. It&amp;#39;s written from what you actually said that day.">노트는 사람마다 달라요. 그날 내가 실제로 한 말을 가지고 써 드려요.</p>
         <ul class="note-points">
-          <li><span class="ic">💬</span><span><b>오늘의 phrasal verb</b>와, 내가 직접 쓴 문장</span></li>
-          <li><span class="ic">❌</span><span><b>내가 틀린 문장 하나</b>를 고쳐서, 예문과 함께</span></li>
-          <li><span class="ic">💡</span><span><b>하고 싶었는데 못 했던 말 하나</b>를 영어로</span></li>
+          <li><span class="ic">💬</span><span data-en="&lt;b&gt;Today&amp;#39;s phrasal verbs&lt;/b&gt;, and the sentence you made with one"><b>오늘의 phrasal verb</b>와, 내가 직접 쓴 문장</span></li>
+          <li><span class="ic">❌</span><span data-en="&lt;b&gt;One sentence you got wrong&lt;/b&gt;, corrected, with an example"><b>내가 틀린 문장 하나</b>를 고쳐서, 예문과 함께</span></li>
+          <li><span class="ic">💡</span><span data-en="&lt;b&gt;One thing you wanted to say&lt;/b&gt;, in English"><b>하고 싶었는데 못 했던 말 하나</b>를 영어로</span></li>
         </ul>
         <p class="en" style="margin-top:20px">One mistake, fixed. One phrase you didn't have. Every week.</p>
       </div>
 
-      <div class="phone reveal" role="img" aria-label="카카오톡으로 받는 개인 노트 예시">
+      <div class="phone reveal" role="img" aria-label="카카오톡으로 받는 개인 노트 예시" data-en-aria-label="Example of a personal note sent on KakaoTalk">
         <div class="screen">
           <div class="chat-head"><span class="back">‹</span>Paul · One Table</div>
           <div class="chat-body">
-            <div class="day">목요일</div>
+            <div class="day" data-en="Thursday">목요일</div>
             <div class="msg">
               <img class="avatar" src="paul.jpg" alt="" width="38" height="38">
               <div class="msg-col">
                 <span class="name">Paul</span>
-                <div class="bubble">지수 님, 오늘 수고 많으셨어요. 3주차 노트 보내 드려요 📝</div>
+                <div class="bubble" data-en="Great work today, Jisu. Here&amp;#39;s your week 3 note 📝">지수 님, 오늘 수고 많으셨어요. 3주차 노트 보내 드려요 📝</div>
                 <div class="bubble">
-                  <span class="h">💬 오늘의 phrasal verb: bring</span>
-                  <span class="mono">bring up   이야기를 꺼내다
+                  <span class="h" data-en="💬 Today&amp;#39;s phrasal verb: bring">💬 오늘의 phrasal verb: bring</span>
+                  <span class="mono" data-en="bring up   raise (a topic)
+bring back revive, return
+bring in   introduce">bring up   이야기를 꺼내다
 bring back 되살리다
 bring in   들여오다</span>
-                  <span class="dim">지수 님이 쓴 문장:</span><br>
-                  "Can I bring up something from last week?" <span class="good">✓ 자연스러웠어요</span>
+                  <span class="dim" data-en="Your sentence:">지수 님이 쓴 문장:</span><br>
+                  "Can I bring up something from last week?" <span class="good" data-en="✓ Sounded natural">✓ 자연스러웠어요</span>
                 </div>
                 <div class="bubble">
-                  <span class="h">❌ 오늘 고칠 부분</span>
+                  <span class="h" data-en="❌ One thing to fix">❌ 오늘 고칠 부분</span>
                   <span class="mono"><span class="bad">❌ We discussed about
    the new schedule.</span>
 <span class="good">✅ We discussed
    the new schedule.</span></span>
-                  discuss는 그 자체로 '~에 대해 논의하다'라서 about을 안 붙여요. talk about은 괜찮아요.<br>
+                  <span data-en="&amp;ldquo;Discuss&amp;rdquo; already means &amp;ldquo;talk about,&amp;rdquo; so it doesn&amp;#39;t take &amp;ldquo;about.&amp;rdquo; &amp;ldquo;Talk about&amp;rdquo; is fine.">discuss는 그 자체로 '~에 대해 논의하다'라서 about을 안 붙여요. talk about은 괜찮아요.</span><br>
                   <span class="dim">· Let's discuss the budget tomorrow.</span>
                 </div>
                 <div class="bubble-row">
                   <div class="bubble">
-                    <span class="h">💡 말하고 싶었던 표현</span>
+                    <span class="h" data-en="💡 What you wanted to say">💡 말하고 싶었던 표현</span>
                     "그건 좀 애매해요" →<br><b>That's a bit of a gray area.</b><br>
-                    다음 주에 discuss 한 번 써 보세요 🙂
+                    <span data-en="Try using &amp;ldquo;discuss&amp;rdquo; next week 🙂">다음 주에 discuss 한 번 써 보세요 🙂</span>
                   </div>
-                  <span class="ts">오후 9:42</span>
+                  <span class="ts" data-en="9:42 PM">오후 9:42</span>
                 </div>
               </div>
             </div>
@@ -910,19 +935,19 @@ bring in   들여오다</span>
   <section>
     <div class="wrap">
       <div class="center reveal">
-        <span class="eyebrow">세션 밖 활동</span>
-        <h2>테이블 밖에서도<br>함께해요</h2>
-        <p class="lede">정규 세션 외에도 외부 행사에 함께 참석하거나 번외 활동을 진행해요.</p>
+        <span class="eyebrow" data-en="Beyond the sessions">세션 밖 활동</span>
+        <h2 data-en="Away from&lt;br&gt;the table, too">테이블 밖에서도<br>함께해요</h2>
+        <p class="lede" data-en="Besides regular sessions, we attend outside events together and run extracurricular activities.">정규 세션 외에도 외부 행사에 함께 참석하거나 번외 활동을 진행해요.</p>
         <p class="en">Outside events and extracurricular activities, beyond the regular sessions.</p>
       </div>
       <div class="outside">
         <figure class="photo reveal">
-          <img src="dinner.jpg" alt="다 같이 간 외부 행사에서 식사 테이블에 둘러앉은 모습. 가운데 안경 쓴 사람이 Paul" width="1200" height="938" loading="lazy">
-          <figcaption><span class="badge">외부 행사</span>함께 참석한 외부 행사 · 가운데 안경 쓴 사람이 저예요</figcaption>
+          <img src="dinner.jpg" alt="다 같이 간 외부 행사에서 식사 테이블에 둘러앉은 모습. 가운데 안경 쓴 사람이 Paul" data-en-alt="Group at a dinner table during an outside event; Paul is in the center wearing glasses" width="1200" height="938" loading="lazy">
+          <figcaption data-en="&lt;span class=&quot;badge&quot;&gt;Outside event&lt;/span&gt;An outside event we attended together · I&amp;#39;m in the center, wearing glasses"><span class="badge">외부 행사</span>함께 참석한 외부 행사 · 가운데 안경 쓴 사람이 저예요</figcaption>
         </figure>
         <figure class="photo reveal">
-          <img src="picnic.jpg" alt="밤에 한강 잔디밭에서 랜턴을 켜고 둘러앉아 피크닉을 하는 모습" width="1200" height="676" loading="lazy">
-          <figcaption><span class="badge">번외 활동</span>번외 활동으로 진행한 한강 야간 피크닉</figcaption>
+          <img src="picnic.jpg" alt="밤에 한강 잔디밭에서 랜턴을 켜고 둘러앉아 피크닉을 하는 모습" data-en-alt="Evening picnic on the grass by the Han River, lit by a lantern" width="1200" height="676" loading="lazy">
+          <figcaption data-en="&lt;span class=&quot;badge&quot;&gt;Extracurricular&lt;/span&gt;An evening picnic by the Han River"><span class="badge">번외 활동</span>번외 활동으로 진행한 한강 야간 피크닉</figcaption>
         </figure>
       </div>
     </div>
@@ -932,16 +957,16 @@ bring in   들여오다</span>
   <section class="soft">
     <div class="wrap narrow">
       <div class="center reveal">
-        <span class="eyebrow">시작은 이렇게</span>
-        <h2>비슷한 레벨끼리<br>한 테이블에 앉아요</h2>
-        <p class="lede">시작 전에 전화나 영상통화로 저와 10분 정도 영어로 이야기해요. 비용은 없어요. 레벨이 비슷한 분들끼리 테이블을 짜야 다 같이 대화가 잘 되거든요.</p>
+        <span class="eyebrow" data-en="How to start">시작은 이렇게</span>
+        <h2 data-en="Sit with people&lt;br&gt;at your level">비슷한 레벨끼리<br>한 테이블에 앉아요</h2>
+        <p class="lede" data-en="Before you start, we talk in English for about 10 minutes by phone or video call. It&amp;#39;s free. Grouping people by level is what keeps the conversation good for everyone.">시작 전에 전화나 영상통화로 저와 10분 정도 영어로 이야기해요. 비용은 없어요. 레벨이 비슷한 분들끼리 테이블을 짜야 다 같이 대화가 잘 되거든요.</p>
         <p class="en">A 10-minute chat first, so every table is a good match.</p>
       </div>
       <ol class="flow">
-        <li class="reveal"><div><strong>카카오톡으로 문의</strong><p>저녁반과 낮반 중 편한 쪽을 알려 주세요.</p></div></li>
-        <li class="reveal"><div class="hl"><strong>10분 레벨 대화<span class="tag">무료</span></strong><p>전화나 영상통화로 10분 정도 이야기해요. 시험이 아니니까 편하게 말씀하시면 돼요. 레벨은 제가 알아서 파악할게요.</p></div></li>
-        <li class="reveal"><div><strong>레벨에 맞는 테이블로</strong><p>비슷한 레벨의 다섯 명이 한 테이블에 앉아요. 너무 쉽지도 어렵지도 않게요.</p></div></li>
-        <li class="reveal"><div><strong>첫 세션 시작</strong><p>창립 멤버는 첫 세션이 무료예요.</p></div></li>
+        <li class="reveal"><div><strong data-en="Message on KakaoTalk">카카오톡으로 문의</strong><p data-en="Let me know whether the evening or daytime table works better for you.">저녁반과 낮반 중 편한 쪽을 알려 주세요.</p></div></li>
+        <li class="reveal"><div class="hl"><strong data-en="10-minute level chat&lt;span class=&quot;tag&quot;&gt;Free&lt;/span&gt;">10분 레벨 대화<span class="tag">무료</span></strong><p data-en="About 10 minutes by phone or video call. It isn&amp;#39;t a test, so just talk naturally. I&amp;#39;ll work out your level.">전화나 영상통화로 10분 정도 이야기해요. 시험이 아니니까 편하게 말씀하시면 돼요. 레벨은 제가 알아서 파악할게요.</p></div></li>
+        <li class="reveal"><div><strong data-en="Join a table at your level">레벨에 맞는 테이블로</strong><p data-en="Five people at a similar level share a table. Not too easy, not too hard.">비슷한 레벨의 다섯 명이 한 테이블에 앉아요. 너무 쉽지도 어렵지도 않게요.</p></div></li>
+        <li class="reveal"><div><strong data-en="Your first session">첫 세션 시작</strong><p data-en="Founding members get their first session free.">창립 멤버는 첫 세션이 무료예요.</p></div></li>
       </ol>
     </div>
   </section>
@@ -950,8 +975,8 @@ bring in   들여오다</span>
   <section id="price">
     <div class="wrap narrow">
       <div class="center reveal">
-        <span class="eyebrow">시간과 가격</span>
-        <h2>저녁반과 낮반,<br>4회 패스로 시작해요</h2>
+        <span class="eyebrow" data-en="Times and pricing">시간과 가격</span>
+        <h2 data-en="Evening or daytime,&lt;br&gt;starting with a 4-session pass">저녁반과 낮반,<br>4회 패스로 시작해요</h2>
         <p class="en">A 4-session pass, not a subscription. Miss a week, it rolls over (once a month).</p>
       </div>
 
@@ -959,54 +984,54 @@ bring in   들여오다</span>
         <div class="tcard reveal">
           <div class="ic">🌙</div>
           <div>
-            <div class="label">저녁반</div>
-            <div class="big">월–목 중 하루 · 오후 7:30</div>
-            <p>요일은 첫 멤버분들과 같이 정해요</p>
+            <div class="label" data-en="Evening table">저녁반</div>
+            <div class="big" data-en="One weekday, Mon–Thu · 7:30 PM">월–목 중 하루 · 오후 7:30</div>
+            <p data-en="We&amp;#39;ll pick the day with the first members">요일은 첫 멤버분들과 같이 정해요</p>
           </div>
         </div>
         <div class="tcard reveal">
           <div class="ic">☀️</div>
           <div>
-            <div class="label">낮반</div>
-            <div class="big">화요일 · 오후 1:00</div>
-            <p>1:00–2:30 · 평일 낮이 편한 분들께</p>
+            <div class="label" data-en="Daytime table">낮반</div>
+            <div class="big" data-en="Tuesday · 1:00 PM">화요일 · 오후 1:00</div>
+            <p data-en="1:00–2:30 · for people free on weekday afternoons">1:00–2:30 · 평일 낮이 편한 분들께</p>
           </div>
         </div>
       </div>
 
       <div class="price reveal">
-        <span class="ribbon">선착순 10명 · 창립 멤버 가격</span>
-        <div class="label">4회 패스 · 6주 안에 사용</div>
+        <span class="ribbon" data-en="First 10 only · Founding member price">선착순 10명 · 창립 멤버 가격</span>
+        <div class="label" data-en="4-session pass · use within 6 weeks">4회 패스 · 6주 안에 사용</div>
         <div class="was">₩120,000</div>
         <div class="amount">₩100,000</div>
-        <span class="per">회당 25,000원 (정가 30,000원)</span>
+        <span class="per" data-en="₩25,000 per session (regular ₩30,000)">회당 25,000원 (정가 30,000원)</span>
 
         <div class="seats">
           <div class="seats-row" id="seats" aria-hidden="true"></div>
-          <div class="seats-label" id="seats-label">창립 멤버는 <b>10명</b>만 받아요</div>
+          <div class="seats-label" id="seats-label" data-en="Only &lt;b&gt;10&lt;/b&gt; founding spots">창립 멤버는 <b>10명</b>만 받아요</div>
         </div>
 
         <ul class="perks">
-          <li><span class="check">✓</span><span><b>계속 다니시는 동안 ₩100,000 그대로</b>예요. 나중에 가격이 올라도 창립 멤버는 바뀌지 않아요.</span></li>
-          <li><span class="check">✓</span><span>창립 멤버는 <b>첫 세션 무료</b>예요.</span></li>
-          <li><span class="check">✓</span><span>한 주 빠지시면 <b>그 회차는 다음으로 미뤄 드려요.</b> 단, 한 달에 두 번 빠지시면 한 번만 미뤄 드려요.</span></li>
-          <li><span class="check">✓</span><span>친구와 같이 등록하시면 <b>두 분 다 2회씩 더</b> 드려요.</span></li>
+          <li><span class="check">✓</span><span data-en="&lt;b&gt;₩100,000 for as long as you stay.&lt;/b&gt; If the price goes up later, founding members keep theirs."><b>계속 다니시는 동안 ₩100,000 그대로</b>예요. 나중에 가격이 올라도 창립 멤버는 바뀌지 않아요.</span></li>
+          <li><span class="check">✓</span><span data-en="Founding members get the &lt;b&gt;first session free&lt;/b&gt;.">창립 멤버는 <b>첫 세션 무료</b>예요.</span></li>
+          <li><span class="check">✓</span><span data-en="Miss a week and &lt;b&gt;that session rolls over.&lt;/b&gt; If you miss twice in a month, only one rolls over.">한 주 빠지시면 <b>그 회차는 다음으로 미뤄 드려요.</b> 단, 한 달에 두 번 빠지시면 한 번만 미뤄 드려요.</span></li>
+          <li><span class="check">✓</span><span data-en="Sign up with a friend and &lt;b&gt;you both get 2 extra sessions&lt;/b&gt;.">친구와 같이 등록하시면 <b>두 분 다 2회씩 더</b> 드려요.</span></li>
         </ul>
 
         <a class="btn-kakao btn-block" href="https://pf.kakao.com/_HZxfvX/chat" data-kakao>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.74l-.95 3.48c-.08.3.26.54.52.37l4.13-2.74c.54.06 1.08.1 1.64.1 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-          창립 멤버 자리 문의하기
+          <span data-en="Ask about a founding spot">창립 멤버 자리 문의하기</span>
         </a>
-        <div class="why-rule">
+        <div class="why-rule" data-en="&lt;b&gt;Why only one?&lt;/b&gt; English improves when you speak often and consistently. You need to come at least three times a month for progress to build up, and if you miss more than that you slide back quickly. The rule is there to help you keep showing up.">
           <b>왜 한 번만 미뤄 드리나요?</b>
           영어는 자주, 꾸준히 말해야 늘어요. 한 달에 최소 세 번은 나오셔야 실력이 쌓이고, 그보다 자주 빠지면 금방 제자리로 돌아가요. 꾸준히 나오실 수 있게 만든 규칙이에요.
         </div>
-        <p class="regular">11번째 멤버부터는 4회 ₩120,000 (회당 30,000원)이에요.</p>
+        <p class="regular" data-en="From the 11th member on, a 4-session pass is ₩120,000 (₩30,000 per session).">11번째 멤버부터는 4회 ₩120,000 (회당 30,000원)이에요.</p>
       </div>
 
       <div class="venue reveal">
         <span class="ic">📍</span>
-        <div><b>Coffee@Works</b><span>동부이촌동 · 이촌역 근처 카페</span></div>
+        <div><b>Coffee@Works</b><span data-en="Dongbu Ichon-dong · café near Ichon Station">동부이촌동 · 이촌역 근처 카페</span></div>
       </div>
     </div>
   </section>
@@ -1015,26 +1040,26 @@ bring in   들여오다</span>
   <section class="soft">
     <div class="wrap">
       <div class="center reveal">
-        <span class="eyebrow">어떤 분께 맞을까요</span>
-        <h2>솔직하게 말씀드릴게요</h2>
+        <span class="eyebrow" data-en="Who it&amp;#39;s for">어떤 분께 맞을까요</span>
+        <h2 data-en="To be honest with you">솔직하게 말씀드릴게요</h2>
         <p class="en">This is for people who can already talk, and want to talk correctly.</p>
       </div>
       <div class="fit">
         <div class="yes reveal">
-          <h3>🙆 이런 분께 맞아요</h3>
+          <h3 data-en="🙆 A good fit if you">🙆 이런 분께 맞아요</h3>
           <ul>
-            <li><span class="mk">✓</span>영어로 어느 정도 대화가 되는 분 (중급 이상)</li>
-            <li><span class="mk">✓</span>몇 년째 실력이 제자리라고 느끼는 분</li>
-            <li><span class="mk">✓</span>조금 민망해도 틀린 건 고치고 싶은 분</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✓&lt;/span&gt;Can already hold a conversation in English (intermediate or above)"><span class="mk">✓</span>영어로 어느 정도 대화가 되는 분 (중급 이상)</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✓&lt;/span&gt;Feel stuck at the same level for years"><span class="mk">✓</span>몇 년째 실력이 제자리라고 느끼는 분</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✓&lt;/span&gt;Want your mistakes corrected, even if it&amp;#39;s a little awkward"><span class="mk">✓</span>조금 민망해도 틀린 건 고치고 싶은 분</li>
           </ul>
         </div>
         <div class="no reveal">
-          <h3>🙅 이런 분께는 안 맞아요</h3>
+          <h3 data-en="🙅 Not a fit if you">🙅 이런 분께는 안 맞아요</h3>
           <ul>
-            <li><span class="mk">✕</span>영어를 처음 시작하는 분</li>
-            <li><span class="mk">✕</span>TOEIC, OPIc 등 시험 준비가 목적인 분</li>
-            <li><span class="mk">✕</span>교정 없이 편하게 수다만 떨고 싶은 분</li>
-            <li><span class="mk">✕</span>꾸준히 나오기 어려운 분</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✕&lt;/span&gt;Are just starting to learn English"><span class="mk">✕</span>영어를 처음 시작하는 분</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✕&lt;/span&gt;Are preparing for a test like TOEIC or OPIc"><span class="mk">✕</span>TOEIC, OPIc 등 시험 준비가 목적인 분</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✕&lt;/span&gt;Just want casual chat without corrections"><span class="mk">✕</span>교정 없이 편하게 수다만 떨고 싶은 분</li>
+            <li data-en="&lt;span class=&quot;mk&quot;&gt;✕&lt;/span&gt;Can&amp;#39;t come regularly"><span class="mk">✕</span>꾸준히 나오기 어려운 분</li>
           </ul>
         </div>
       </div>
@@ -1045,27 +1070,27 @@ bring in   들여오다</span>
   <section>
     <div class="wrap narrow">
       <div class="center reveal">
-        <span class="eyebrow">코치 소개</span>
-        <h2>안녕하세요, Paul Yi예요</h2>
+        <span class="eyebrow" data-en="Your coach">코치 소개</span>
+        <h2 data-en="Hi, I&amp;#39;m Paul Yi">안녕하세요, Paul Yi예요</h2>
       </div>
       <div class="about-card reveal">
         <div class="about-top">
           <img class="portrait" src="paul.jpg" alt="Paul Yi" width="84" height="84" loading="lazy">
           <div>
             <div class="who">Paul Yi</div>
-            <div class="role">LA에서 자란 재미교포 · 동부이촌동 거주<br>영어 원어민 · 한국어 능통</div>
+            <div class="role" data-en="Korean American, raised in LA · lives in Dongbu Ichon-dong&lt;br&gt;Native English speaker · fluent in Korean">LA에서 자란 재미교포 · 동부이촌동 거주<br>영어 원어민 · 한국어 능통</div>
           </div>
         </div>
         <ul class="career">
-          <li><b>현재</b> CEO·임원 1:1 영어 코칭</li>
-          <li>대한항공 <b>6년</b></li>
-          <li>부동산 <b>5년</b></li>
-          <li>식당 운영 <b>5년</b></li>
+          <li data-en="&lt;b&gt;Now&lt;/b&gt; 1:1 English coaching for CEOs and executives"><b>현재</b> CEO·임원 1:1 영어 코칭</li>
+          <li data-en="Korean Air &lt;b&gt;6 years&lt;/b&gt;">대한항공 <b>6년</b></li>
+          <li data-en="Real estate &lt;b&gt;5 years&lt;/b&gt;">부동산 <b>5년</b></li>
+          <li data-en="Restaurant owner &lt;b&gt;5 years&lt;/b&gt;">식당 운영 <b>5년</b></li>
         </ul>
         <div>
-          <p>영어가 모국어고 한국어도 편하게 써요. 그래서 한국어로 생각하면서 영어로 말할 때 어디서 막히는지 잘 알아요. 지금은 한국 기업 대표님과 임원분들께 1:1 영어 코칭을 하고 있어요.</p>
-          <p>어린이 영어학원에서 잠깐 가르친 적도 있는데, 수업이 전부 문법이랑 시험 대비라서 그만뒀어요. 영어는 결국 말하려고 배우는 거잖아요. One Table은 그때 정말 하고 싶었던 수업이에요.</p>
-          <p>임원분들을 코칭하면서 제일 많이 느끼는 건, 실력보다 자신감이 먼저 발목을 잡는다는 거예요. 그래서 고칠 건 정확하게 고치되, 영어로 말하는 게 즐거워지도록 가장 신경 써요.</p>
+          <p data-en="English is my first language, and I&amp;#39;m comfortable in Korean too. So I know exactly where people get stuck when they think in Korean and speak in English. Right now I coach CEOs and executives at Korean companies one-on-one.">영어가 모국어고 한국어도 편하게 써요. 그래서 한국어로 생각하면서 영어로 말할 때 어디서 막히는지 잘 알아요. 지금은 한국 기업 대표님과 임원분들께 1:1 영어 코칭을 하고 있어요.</p>
+          <p data-en="I briefly taught at a children&amp;#39;s English academy, but the classes were all grammar and test prep, so I left. You learn English to speak it. One Table is the class I wanted to teach back then.">어린이 영어학원에서 잠깐 가르친 적도 있는데, 수업이 전부 문법이랑 시험 대비라서 그만뒀어요. 영어는 결국 말하려고 배우는 거잖아요. One Table은 그때 정말 하고 싶었던 수업이에요.</p>
+          <p data-en="What I notice most when coaching executives is that confidence holds people back before skill does. So I correct precisely, and I put the most care into making speaking English something you enjoy.">임원분들을 코칭하면서 제일 많이 느끼는 건, 실력보다 자신감이 먼저 발목을 잡는다는 거예요. 그래서 고칠 건 정확하게 고치되, 영어로 말하는 게 즐거워지도록 가장 신경 써요.</p>
           <p class="en">Raised in Los Angeles and fully bilingual in English and Korean, I coach CEOs and executives to speak English with precision and confidence.</p>
         </div>
       </div>
@@ -1082,32 +1107,32 @@ bring in   들여오다</span>
   <section class="soft" id="clients">
     <div class="wrap">
       <div class="center reveal">
-        <span class="eyebrow">지금 1:1로 함께하는 분들</span>
-        <h2>이런 대표님들과<br>1:1 코칭을 하고 있어요</h2>
-        <p class="lede">One Table에서도 대표님들과 1:1로 하는 방식 그대로 고쳐 드리고, 노트를 써 드려요.</p>
+        <span class="eyebrow" data-en="Current 1:1 clients">지금 1:1로 함께하는 분들</span>
+        <h2 data-en="I currently coach&lt;br&gt;these CEOs one-on-one">이런 대표님들과<br>1:1 코칭을 하고 있어요</h2>
+        <p class="lede" data-en="At One Table, I correct you and write your notes the same way I do in my 1:1 coaching with CEOs.">One Table에서도 대표님들과 1:1로 하는 방식 그대로 고쳐 드리고, 노트를 써 드려요.</p>
         <p class="en">The same coaching I do 1:1 with founders and CEOs, at a table of five.</p>
       </div>
       <div class="clients">
         <div class="client reveal">
           <div class="client-top">
             <div class="client-av" style="background:var(--sun);color:var(--sun-ink)">⏰</div>
-            <div><div class="client-name">딜라이트룸 CEO</div><div class="client-role">Delightroom</div></div>
+            <div><div class="client-name" data-en="CEO">딜라이트룸 CEO</div><div class="client-role">Delightroom</div></div>
           </div>
-          <p class="client-desc"><b>알람 앱 &lsquo;알라미&rsquo;</b>를 만든 회사예요. 전 세계 누적 다운로드 1억 1,000만 건, 97개국 앱스토어 1위를 기록했어요.</p>
+          <p class="client-desc" data-en="The company behind the alarm app &lt;b&gt;Alarmy&lt;/b&gt;, with 110 million downloads worldwide and a #1 App Store ranking in 97 countries."><b>알람 앱 &lsquo;알라미&rsquo;</b>를 만든 회사예요. 전 세계 누적 다운로드 1억 1,000만 건, 97개국 앱스토어 1위를 기록했어요.</p>
         </div>
         <div class="client reveal">
           <div class="client-top">
             <div class="client-av" style="background:var(--mint);color:var(--mint-ink)">🌿</div>
-            <div><div class="client-name">휩드 CEO</div><div class="client-role">Whipped</div></div>
+            <div><div class="client-name" data-en="CEO">휩드 CEO</div><div class="client-role">Whipped</div></div>
           </div>
-          <p class="client-desc"><b>성수동에서 시작한 비건 스킨케어 브랜드</b>예요</p>
+          <p class="client-desc" data-en="&lt;b&gt;A vegan skincare brand&lt;/b&gt; that started in Seongsu-dong"><b>성수동에서 시작한 비건 스킨케어 브랜드</b>예요</p>
         </div>
         <div class="client reveal">
           <div class="client-top">
             <div class="client-av" style="background:var(--lav);color:var(--lav-ink)">🔬</div>
-            <div><div class="client-name">가이아랩스 공동대표</div><div class="client-role">GaiA Labs</div></div>
+            <div><div class="client-name" data-en="Co-CEO">가이아랩스 공동대표</div><div class="client-role">GaiA Labs</div></div>
           </div>
-          <p class="client-desc"><b>피부과 의원을 위한 AI 솔루션</b>을 만드는 회사예요</p>
+          <p class="client-desc" data-en="Builds &lt;b&gt;AI solutions for dermatology clinics&lt;/b&gt;"><b>피부과 의원을 위한 AI 솔루션</b>을 만드는 회사예요</p>
         </div>
       </div>
     </div>
@@ -1138,43 +1163,43 @@ bring in   들여오다</span>
   <section>
     <div class="wrap narrow">
       <div class="center reveal">
-        <span class="eyebrow">자주 묻는 질문</span>
-        <h2>궁금하실 것 같아서요</h2>
+        <span class="eyebrow" data-en="FAQ">자주 묻는 질문</span>
+        <h2 data-en="Questions you might have">궁금하실 것 같아서요</h2>
       </div>
       <div class="faq">
         <details class="reveal">
-          <summary><span class="q">Q</span>매주 꼭 나올 수 있을지 모르겠어요</summary>
+          <summary data-en="&lt;span class=&quot;q&quot;&gt;Q&lt;/span&gt;I&amp;#39;m not sure I can come every week"><span class="q">Q</span>매주 꼭 나올 수 있을지 모르겠어요</summary>
           <div class="a">
-            <p>월 구독이 아니라 4회 패스라서, 6주 안에 네 번 오시면 돼요. 한 주 빠지시면 그 회차는 다음으로 미뤄 드려요.</p>
-            <p>다만 한 달에 두 번 빠지시면 한 번만 미뤄 드려요. 영어는 자주 말해야 늘거든요. 한 달에 최소 세 번은 나오셔야 실력이 쌓여서 이렇게 정했어요.</p>
+            <p data-en="It&amp;#39;s a 4-session pass, not a monthly subscription, so you just need to come four times within six weeks. If you miss a week, that session rolls over.">월 구독이 아니라 4회 패스라서, 6주 안에 네 번 오시면 돼요. 한 주 빠지시면 그 회차는 다음으로 미뤄 드려요.</p>
+            <p data-en="If you miss twice in a month, though, only one rolls over. English improves when you speak often, and you need to come at least three times a month for progress to build up. That&amp;#39;s why the rule exists.">다만 한 달에 두 번 빠지시면 한 번만 미뤄 드려요. 영어는 자주 말해야 늘거든요. 한 달에 최소 세 번은 나오셔야 실력이 쌓여서 이렇게 정했어요.</p>
             <p class="en">It's a pass, not a subscription. One missed week a month rolls over. Showing up is how you improve.</p>
           </div>
         </details>
         <details class="reveal">
-          <summary><span class="q">Q</span>이미 무료 영어모임에 나가고 있어요</summary>
+          <summary data-en="&lt;span class=&quot;q&quot;&gt;Q&lt;/span&gt;I already go to a free English meetup"><span class="q">Q</span>이미 무료 영어모임에 나가고 있어요</summary>
           <div class="a">
-            <p>계속 나가셔도 좋아요. 성격이 달라서 같이 하면 오히려 더 좋아요. 무료 모임은 말해 보는 자리고, One Table은 말하고 고쳐 받는 자리예요. 여기서 고친 표현을 거기서 써 보시면 돼요.</p>
+            <p data-en="Keep going. They&amp;#39;re different, so doing both works well. A free meetup is where you practice speaking. One Table is where you speak and get corrected. Use what you fixed here when you&amp;#39;re there.">계속 나가셔도 좋아요. 성격이 달라서 같이 하면 오히려 더 좋아요. 무료 모임은 말해 보는 자리고, One Table은 말하고 고쳐 받는 자리예요. 여기서 고친 표현을 거기서 써 보시면 돼요.</p>
             <p class="en">There, you talk. Here, you talk and get corrected. They work together.</p>
           </div>
         </details>
         <details class="reveal">
-          <summary><span class="q">Q</span>학원인가요?</summary>
+          <summary data-en="&lt;span class=&quot;q&quot;&gt;Q&lt;/span&gt;Is this an academy (hagwon)?"><span class="q">Q</span>학원인가요?</summary>
           <div class="a">
-            <p>아니에요. 카페에서 다섯 명이 모여서 이야기해요. 교재도, 숙제도, 시험도 없어요.</p>
+            <p data-en="No. Five people meet at a café and talk. No textbook, no homework, no tests.">아니에요. 카페에서 다섯 명이 모여서 이야기해요. 교재도, 숙제도, 시험도 없어요.</p>
             <p class="en">No. A café, five people, no textbook, no homework, no tests.</p>
           </div>
         </details>
         <details class="reveal">
-          <summary><span class="q">Q</span>제 영어 실력으로 괜찮을까요?</summary>
+          <summary data-en="&lt;span class=&quot;q&quot;&gt;Q&lt;/span&gt;Is my English good enough?"><span class="q">Q</span>제 영어 실력으로 괜찮을까요?</summary>
           <div class="a">
-            <p>영어로 대화를 이어 갈 수 있으면 충분해요. 완벽하지 않으니까 오시는 거고, 자신감을 찾게 도와드리는 게 제 일이에요. 시작 전에 10분 대화로 레벨을 보고 비슷한 분들과 같은 테이블로 모셔요. 혼자 뒤처질까 걱정 안 하셔도 돼요.</p>
+            <p data-en="If you can keep a conversation going in English, that&amp;#39;s enough. You&amp;#39;re coming because it isn&amp;#39;t perfect yet, and helping you find your confidence is my job. A 10-minute chat before you start tells me your level, and I&amp;#39;ll seat you with people at a similar level. You won&amp;#39;t be left behind.">영어로 대화를 이어 갈 수 있으면 충분해요. 완벽하지 않으니까 오시는 거고, 자신감을 찾게 도와드리는 게 제 일이에요. 시작 전에 10분 대화로 레벨을 보고 비슷한 분들과 같은 테이블로 모셔요. 혼자 뒤처질까 걱정 안 하셔도 돼요.</p>
             <p class="en">If you can hold a conversation, you're ready.</p>
           </div>
         </details>
         <details class="reveal">
-          <summary><span class="q">Q</span>창립 멤버 가격은 언제까지예요?</summary>
+          <summary data-en="&lt;span class=&quot;q&quot;&gt;Q&lt;/span&gt;How long does founding member pricing last?"><span class="q">Q</span>창립 멤버 가격은 언제까지예요?</summary>
           <div class="a">
-            <p>먼저 등록하신 10분까지예요. 창립 멤버는 계속 다니시는 동안 4회 ₩100,000 그대로예요. 11번째 분부터는 ₩120,000이에요.</p>
+            <p data-en="It&amp;#39;s for the first 10 people who sign up. Founding members keep ₩100,000 for 4 sessions for as long as they stay. From the 11th person on, it&amp;#39;s ₩120,000.">먼저 등록하신 10분까지예요. 창립 멤버는 계속 다니시는 동안 4회 ₩100,000 그대로예요. 11번째 분부터는 ₩120,000이에요.</p>
             <p class="en">First 10 members keep ₩100,000 for as long as they stay.</p>
           </div>
         </details>
@@ -1185,32 +1210,32 @@ bring in   들여오다</span>
   <!-- 10. CALL TO ACTION -->
   <section class="final" id="contact">
     <div class="wrap narrow">
-      <h2>한 테이블에<br>딱 다섯 자리예요</h2>
-      <p>궁금한 건 카카오톡으로 편하게 물어보세요. 편한 시간 알려 주시면 전화나 영상통화로 10분 무료 레벨 대화 일정을 잡아 드릴게요.</p>
+      <h2 data-en="Five seats&lt;br&gt;at one table">한 테이블에<br>딱 다섯 자리예요</h2>
+      <p data-en="Feel free to ask anything on KakaoTalk. Tell me what times work for you, and I&amp;#39;ll set up a free 10-minute level chat by phone or video call.">궁금한 건 카카오톡으로 편하게 물어보세요. 편한 시간 알려 주시면 전화나 영상통화로 10분 무료 레벨 대화 일정을 잡아 드릴게요.</p>
       <p class="en">Message me on KakaoTalk, and we'll set up a free 10-minute call.</p>
       <a class="btn-kakao" href="https://pf.kakao.com/_HZxfvX/chat" data-kakao>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.74l-.95 3.48c-.08.3.26.54.52.37l4.13-2.74c.54.06 1.08.1 1.64.1 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-        카카오톡으로 물어보기
+        <span data-en="Ask on KakaoTalk">카카오톡으로 물어보기</span>
       </a>
-      <p class="fine">10분 레벨 대화 무료 · 창립 멤버 선착순 10명 · 첫 세션 무료</p>
+      <p class="fine" data-en="Free 10-minute level chat · First 10 founding members · First session free">10분 레벨 대화 무료 · 창립 멤버 선착순 10명 · 첫 세션 무료</p>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">One Table · Coffee@Works, 동부이촌동 · Paul Yi</div>
+  <div class="wrap" data-en="One Table · Coffee@Works, Dongbu Ichon-dong · Paul Yi">One Table · Coffee@Works, 동부이촌동 · Paul Yi</div>
 </footer>
 
 <!-- Sticky bottom bar: appears once the hero button scrolls out of view -->
 <div class="sticky" id="sticky">
   <div class="txt">
-    <b>창립 멤버 4회 ₩100,000</b>
-    <span>선착순 10명 · 첫 세션 무료</span>
+    <b data-en="Founding members: 4 sessions ₩100,000">창립 멤버 4회 ₩100,000</b>
+    <span data-en="First 10 only · First session free">선착순 10명 · 첫 세션 무료</span>
   </div>
   <a class="btn-kakao" href="https://pf.kakao.com/_HZxfvX/chat" data-kakao>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.74l-.95 3.48c-.08.3.26.54.52.37l4.13-2.74c.54.06 1.08.1 1.64.1 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-    카톡 문의
+    <span data-en="Message us">카톡 문의</span>
   </a>
 </div>
 
@@ -1280,8 +1305,10 @@ bring in   들여오다</span>
     var left = FOUNDING_TOTAL - FOUNDING_TAKEN;
     if (FOUNDING_TAKEN > 0 && left > 0) {
       label.innerHTML = '창립 멤버 10자리 중 <b>' + left + '자리</b> 남았어요';
+      label.setAttribute('data-en', '<b>' + left + '</b> of 10 founding spots left');
     } else if (left <= 0) {
       label.innerHTML = '창립 멤버 자리가 모두 찼어요';
+      label.setAttribute('data-en', 'All founding spots are taken');
     }
 
     var reveals = document.querySelectorAll('.reveal');
@@ -1302,6 +1329,61 @@ bring in   들여오다</span>
       reveals.forEach(function (el) { el.classList.add('in'); });
       document.getElementById('sticky').classList.add('show');
     }
+  })();
+</script>
+<script>
+  /* ============================================================
+     🌐 KO / EN TOGGLE
+     Every translatable element carries its English HTML in a
+     data-en="..." attribute (images: data-en-alt, labels:
+     data-en-aria-label). When you change Korean text, update the
+     matching data-en too. Link straight to English with ?lang=en.
+     ============================================================ */
+  (function () {
+    var KEY = 'onetable-lang';
+    var meta = document.querySelector('meta[name="description"]');
+    var TEXT = {
+      ko: { title: document.title, desc: meta ? meta.content : '' },
+      en: {
+        title: 'One Table · Small-group English conversation in Dongbu Ichon-dong',
+        desc: 'One Table: five people and a native English coach, 90 minutes at a café near Ichon Station. After every session you get a personal correction note on KakaoTalk. First 10 founding members: 4 sessions for ₩100,000.'
+      }
+    };
+    var els = [].slice.call(document.querySelectorAll('[data-en]'));
+    var attrs = [['alt', 'enAlt', 'koAlt'], ['aria-label', 'enAriaLabel', 'koAriaLabel']];
+    var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+
+    function apply(lang) {
+      els.forEach(function (el) {
+        if (el.dataset.ko === undefined) el.dataset.ko = el.innerHTML;
+        el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.ko;
+      });
+      attrs.forEach(function (a) {
+        document.querySelectorAll('[data-en-' + a[0] + ']').forEach(function (el) {
+          if (el.dataset[a[2]] === undefined) el.dataset[a[2]] = el.getAttribute(a[0]);
+          el.setAttribute(a[0], lang === 'en' ? el.dataset[a[1]] : el.dataset[a[2]]);
+        });
+      });
+      document.documentElement.lang = lang;
+      document.title = TEXT[lang].title;
+      if (meta) meta.content = TEXT[lang].desc;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    }
+
+    var start = 'ko';
+    try { start = localStorage.getItem(KEY) || 'ko'; } catch (e) {}
+    var q = /[?&]lang=(en|ko)\b/.exec(location.search);
+    if (q) start = q[1];
+    if (start === 'en') apply('en');
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.dataset.lang;
+        if (document.documentElement.lang === lang) return;
+        apply(lang);
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      });
+    });
   })();
 </script>
 </body>
